@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Portafolio de Evidencias — Cómputo en la Nube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233E;
+    --navy-soft:#233457;
+    --paper:#EEF1F6;
+    --card:#FFFFFF;
+    --ink:#16233E;
+    --ink-soft:#5B6472;
+    --gold:#B4842A;
+    --flame:#C1440E;
+    --line:#D8DEE9;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#10151F; --card:#182235; --ink:#EAEDF4; --ink-soft:#9AA5B8;
+      --line:#2A3855; --navy:#0C1424; --navy-soft:#182235;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#10151F; --card:#182235; --ink:#EAEDF4; --ink-soft:#9AA5B8;
+    --line:#2A3855; --navy:#0C1424; --navy-soft:#182235;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  a{color:inherit;}
+  img,embed{max-width:100%;}
+
+  header.top{
+    background:var(--navy);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:14px 24px;
+    padding-top:calc(14px + env(safe-area-inset-top,0px));
+    border-bottom:3px solid var(--gold);
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  .crest{
+    display:flex;align-items:center;justify-content:center;
+    width:52px;height:52px;flex:0 0 auto;border-radius:50%;background:#fff;padding:5px;
+  }
+  .crest img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .title-block{text-align:center;flex:1 1 auto;min-width:0;}
+  .title-block .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:0.13em;color:#B9C2D6;margin:0 0 3px;}
+  .title-block h1{font-family:var(--serif);font-weight:600;font-size:clamp(16px,3vw,24px);margin:0;line-height:1.15;}
+  .title-block .sub{font-size:12px;color:#C7CFE0;margin:4px 0 0;}
+
+  .layout{
+    display:flex;align-items:flex-start;max-width:1180px;margin:0 auto;
+    padding:28px 20px 60px;gap:24px;
+  }
+
+  nav.menu{
+    flex:0 0 250px;background:var(--card);border:1px solid var(--line);
+    border-radius:4px;overflow:hidden;position:sticky;
+    top:calc(20px + env(safe-area-inset-top,0px));
+    max-height:calc(100vh - 40px - env(safe-area-inset-top,0px));
+    overflow-y:auto;
+  }
+  nav.menu .menu-group{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin:0;padding:14px 16px 6px;
+  }
+  nav.menu .menu-group.first{border-top:none;padding-top:14px;}
+  nav.menu ul{list-style:none;margin:0;padding:0 8px 8px;}
+  nav.menu li{margin:1px 0;}
+  nav.menu button{
+    width:100%;text-align:left;background:transparent;border:none;border-left:3px solid transparent;
+    color:var(--ink);font-family:var(--sans);font-size:14px;padding:8px 10px;border-radius:2px;
+    cursor:pointer;display:flex;flex-direction:column;gap:1px;transition:background .15s ease, border-color .15s ease;
+  }
+  nav.menu button .tag{font-family:var(--mono);font-size:10.5px;color:var(--gold);}
+  nav.menu button:hover{background:var(--paper);}
+  nav.menu button.active{background:var(--paper);border-left-color:var(--flame);}
+  nav.menu button.active .tag{color:var(--flame);}
+
+  main.content{
+    flex:1 1 auto;min-width:0;background:var(--card);border:1px solid var(--line);
+    border-radius:4px;padding:32px 36px;
+  }
+  .panel{display:block;padding-bottom:36px;margin-bottom:28px;border-bottom:1px solid var(--line);}
+  .panel:last-child{border-bottom:none;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .panel .kicker{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:0.06em;margin:0 0 6px;}
+  .panel h2{font-family:var(--serif);font-size:25px;font-weight:600;margin:0 0 14px;line-height:1.25;}
+  .panel p{font-size:15px;line-height:1.65;color:var(--ink-soft);max-width:66ch;margin:0 0 14px;}
+  .panel p strong{color:var(--ink);font-weight:600;}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;}
+  .meta-row span{
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);background:var(--paper);
+    border:1px solid var(--line);padding:4px 9px;border-radius:3px;
+  }
+
+  .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 20px;}
+  .case-grid div{font-size:13px;border:1px solid var(--line);border-radius:3px;padding:8px 10px;color:var(--ink);background:var(--paper);}
+
+  .pdf-frame{width:100%;height:560px;border:1px solid var(--line);border-radius:5px;display:block;margin-top:6px;background:var(--paper);}
+  .pdf-caption{font-size:12px;color:var(--ink-soft);margin:6px 0 0;text-align:right;}
+  .table-note{font-size:13.5px;color:var(--ink-soft);line-height:1.6;}
+  .table-note code{background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:12.5px;}
+
+  .field-label{
+    font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;
+    letter-spacing:0.06em;margin:18px 0 7px;display:block;
+  }
+  .field-label .status{
+    font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--ink-soft);font-size:11px;margin-left:6px;
+  }
+  .editable{
+    border:1.5px dashed var(--line);border-radius:5px;padding:12px 14px;font-size:14.5px;
+    line-height:1.6;color:var(--ink);min-height:56px;outline:none;background:var(--paper);
+  }
+  .editable:focus{border-color:var(--gold);border-style:solid;}
+  .editable:empty:before{content:attr(data-placeholder);color:var(--ink-soft);}
+  .save-hint{font-size:11.5px;color:var(--ink-soft);margin-top:5px;}
+
+  .cover{
+    text-align:center;padding:20px 10px 10px;
+  }
+  .cover .crests{display:flex;justify-content:center;gap:26px;margin-bottom:22px;}
+  .cover .crests img{height:84px;width:auto;}
+  .cover .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--gold);margin:0 0 10px;}
+  .cover h1{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:700;margin:0 0 8px;}
+  .cover .sub{font-size:15px;color:var(--ink-soft);margin:0 0 30px;}
+  .cover-field{
+    max-width:380px;margin:0 auto 14px;text-align:left;
+  }
+  .cover-field label{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.05em;}
+
+  ol.steps{margin:0 0 8px;padding-left:20px;color:var(--ink-soft);font-size:14.5px;line-height:1.7;}
+  ol.steps li strong{color:var(--ink);}
+
+  ul.toc-list{list-style:none;padding:0;margin:0;}
+  ul.toc-list li{
+    padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;
+    display:flex;justify-content:space-between;gap:12px;cursor:pointer;
+  }
+  ul.toc-list li:hover{color:var(--gold);}
+  ul.toc-list li span.num{font-family:var(--mono);color:var(--gold);flex:0 0 auto;}
+  ul.toc-list .toc-group{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--ink-soft);padding:16px 0 4px;border-bottom:none;
+  }
+
+  footer.foot{text-align:center;font-size:12px;color:var(--ink-soft);padding:18px 20px 34px;}
+
+  @media (max-width:760px){
+    header.top{flex-wrap:wrap;padding:12px 16px;}
+    .title-block{order:3;flex-basis:100%;}
+    .layout{flex-direction:column;padding:18px 14px 40px;}
+    nav.menu{flex:1 1 auto;width:100%;position:static;max-height:none;}
+    nav.menu ul{display:flex;overflow-x:auto;gap:4px;padding:8px;}
+    nav.menu li{flex:0 0 auto;}
+    nav.menu .menu-group{display:none;}
+    nav.menu button{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;}
+    nav.menu button.active{border-left:none;border-bottom-color:var(--flame);}
+    main.content{padding:22px 18px;width:100%;}
+  }
+  .menu-btn{text-decoration:none;}
+  .editable-static{border:1px dashed var(--line);border-radius:4px;padding:10px 12px;color:var(--ink-soft);font-size:14px;font-style:italic;margin:6px 0 14px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="crest"><img src="images/tecnm.png" alt="Logo TecNM"></div>
+  <div class="title-block">
+    <p class="eyebrow">TECNOLÓGICO NACIONAL DE MÉXICO · INSTITUTO TECNOLÓGICO DE SALTILLO</p>
+    <h1>Portafolio de Evidencias</h1>
+    <p class="sub">Cómputo en la Nube</p>
+  </div>
+  <div class="crest"><img src="images/its.jpg" alt="Escudo ITS"></div>
+</header>
+
+<div class="layout">
+
+  <nav class="menu">
+    <p class="menu-group first">Portafolio</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-portada"><span>Portada</span></a></li>
+      <li><a class="menu-btn" href="#p-indice"><span>Índice</span></a></li>
+      <li><a class="menu-btn" href="#p-intro"><span>Introducción</span></a></li>
+      <li><a class="menu-btn" href="#p-objetivos"><span>Objetivos</span></a></li>
+    </ul>
+    <p class="menu-group">Evidencias · Unidad 1</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-11"><span class="tag">Act. 1.1</span><span>Características y modelos</span></a></li>
+      <li><a class="menu-btn" href="#p-12"><span class="tag">Act. 1.2</span><span>Síntesis de características</span></a></li>
+      <li><a class="menu-btn" href="#p-13"><span class="tag">Act. 1.3</span><span>Ventajas, desventajas y riesgos</span></a></li>
+      <li><a class="menu-btn" href="#p-14"><span class="tag">Act. 1.4</span><span>Elige la nube adecuada</span></a></li>
+      <li><a class="menu-btn" href="#p-15"><span class="tag">Act. 1.5</span><span>Modelos de implementación</span></a></li>
+      <li><a class="menu-btn" href="#p-16"><span class="tag">Act. 1.6</span><span>Mapa mental</span></a></li>
+    </ul>
+    <p class="menu-group">Evidencias · Unidad 2</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-21"><span class="tag">Act. 2.1</span><span>Explorar la plataforma AWS</span></a></li>
+      <li><a class="menu-btn" href="#p-211"><span class="tag">Práctica 2.1.1</span><span>Servidor AWS EC2 + Apache2</span></a></li>
+      <li><a class="menu-btn" href="#p-22"><span class="tag">Act. 2.2</span><span>Explorar Google Cloud</span></a></li>
+      <li><a class="menu-btn" href="#p-23"><span class="tag">Act. 2.3</span><span>Explorar Microsoft Azure</span></a></li>
+      <li><a class="menu-btn" href="#p-231"><span class="tag">Práctica 2.3.1</span><span>Servidor Azure + Apache2</span></a></li>
+      <li><a class="menu-btn" href="#p-241"><span class="tag">Act. 2.4.1</span><span>GitHub y página del ITS</span></a></li>
+      <li><a class="menu-btn" href="#p-2511"><span class="tag">Práctica 2.5.1.1</span><span>MySQL en Azure</span></a></li>
+    </ul>
+    <p class="menu-group">Evidencias · Unidad 3</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-32"><span class="tag">Act. 3.2</span><span>Microservicios de Azure</span></a></li>
+      <li><a class="menu-btn" href="#p-33"><span class="tag">Act. 3.3</span><span>Virtualización y contenedores</span></a></li>
+    </ul>
+    <p class="menu-group">Evidencias · Unidad 4</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-41sudo"><span class="tag">Act. 4.1</span><span>Escalada de privilegios (sudo)</span></a></li>
+      <li><a class="menu-btn" href="#p-41"><span class="tag">Práctica 4.1</span><span>Protección de archivos</span></a></li>
+      <li><a class="menu-btn" href="#p-42"><span class="tag">Act. 4.2</span><span>Inyección SQL</span></a></li>
+      <li><a class="menu-btn" href="#p-43"><span class="tag">Act. 4.3</span><span>Hardening de Apache2</span></a></li>
+      <li><a class="menu-btn" href="#p-45"><span class="tag">Act. 4.5</span><span>Políticas de ciberseguridad</span></a></li>
+      <li><a class="menu-btn" href="#p-47"><span class="tag">Act. 4.7</span><span>OverTheWire: Bandit</span></a></li>
+      <li><a class="menu-btn" href="#p-410"><span class="tag">Act. 4.10</span><span>Análisis de tráfico con Wireshark</span></a></li>
+    </ul>
+    <p class="menu-group">Proyecto final</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-final"><span class="tag">Proyecto final</span><span>CRUD en la nube</span></a></li>
+    </ul>
+    <p class="menu-group">Cierre</p>
+    <ul>
+      <li><a class="menu-btn" href="#p-reflexion"><span>Reflexión final</span></a></li>
+      <li><a class="menu-btn" href="#p-conclusion"><span>Conclusión</span></a></li>
+      <li><a class="menu-btn" href="#p-anexos"><span>Anexos</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+
+    <!-- PORTADA -->
+    <section id="p-portada" class="panel active">
+      <div class="cover">
+        <div class="crests">
+          <img src="images/tecnm.png" alt="Logo TecNM">
+          <img src="images/its.jpg" alt="Escudo ITS">
+        </div>
+        <p class="eyebrow">Instituto Tecnológico de Saltillo — Ingeniería en Sistemas Computacionales</p>
+        <h1>Portafolio de Evidencias<br>Cómputo en la Nube</h1>
+        <p class="sub">Recopilación de trabajos, actividades y aprendizajes del curso</p>
+        <div class="cover-field">
+          <label>Nombre del estudiante</label>
+          <p style="margin:4px 0 0;font-size:15px;">Oscar Osvaldo Berlanga Sierra</p>
+        </div>
+        <div class="cover-field">
+          <label>Nombre del profesor</label>
+          <div class="editable-static">Salazar Del Bosque Miguel</div>
+        </div>
+        <div class="cover-field">
+          <label>Fecha (mm/aa)</label>
+          <div class="editable-static">11/26</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÍNDICE -->
+    <section id="p-indice" class="panel">
+      <p class="kicker">Índice</p>
+      <h2>Contenido del portafolio</h2>
+      <p>Selecciona cualquier elemento para ir directamente a esa sección.</p>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#p-portada" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Portada</span><span class="num">01</span></a></li>
+        <li><a href="#p-intro" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Introducción</span><span class="num">02</span></a></li>
+        <li><a href="#p-objetivos" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Objetivos</span><span class="num">03</span></a></li>
+        <li class="toc-group">Evidencias de aprendizaje — Unidad 1</li>
+        <li><a href="#p-11" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.1 Características, modelos de servicio e implementación</span><span class="num">04</span></a></li>
+        <li><a href="#p-12" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.2 Síntesis de características</span><span class="num">05</span></a></li>
+        <li><a href="#p-13" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.3 Ventajas, desventajas y riesgos</span><span class="num">06</span></a></li>
+        <li><a href="#p-14" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.4 Elige la nube adecuada</span><span class="num">07</span></a></li>
+        <li><a href="#p-15" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.5 Modelos de implementación</span><span class="num">08</span></a></li>
+        <li><a href="#p-16" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>1.6 Mapa mental</span><span class="num">09</span></a></li>
+        <li class="toc-group">Evidencias de aprendizaje — Unidad 2</li>
+        <li><a href="#p-21" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.1 Explorar la plataforma AWS</span><span class="num">10</span></a></li>
+        <li><a href="#p-211" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.1.1 Servidor Ubuntu en AWS con Apache2</span><span class="num">11</span></a></li>
+        <li><a href="#p-22" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.2 Explorar Google Cloud Platform</span><span class="num">12</span></a></li>
+        <li><a href="#p-23" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.3 Explorar la plataforma Microsoft Azure</span><span class="num">13</span></a></li>
+        <li><a href="#p-231" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.3.1 Servidor Ubuntu en Azure con Apache2</span><span class="num">14</span></a></li>
+        <li><a href="#p-241" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.4.1 Explorando GitHub y proyecto del portal ITS</span><span class="num">15</span></a></li>
+        <li><a href="#p-2511" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>2.5.1.1 Gestor de base de datos MySQL en Azure</span><span class="num">16</span></a></li>
+        <li class="toc-group">Evidencias de aprendizaje — Unidad 3</li>
+        <li><a href="#p-32" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>3.2 Utilización de microservicios de MS Azure</span><span class="num">17</span></a></li>
+        <li><a href="#p-33" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>3.3 Conceptos de virtualización y dockerización</span><span class="num">18</span></a></li>
+        <li class="toc-group">Evidencias de aprendizaje — Unidad 4</li>
+        <li><a href="#p-41sudo" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.1 Escalada de privilegios en Linux con sudo</span><span class="num">19</span></a></li>
+        <li><a href="#p-41" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.1 ¿Quién protege mis archivos en la nube?</span><span class="num">20</span></a></li>
+        <li><a href="#p-42" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.2 Demostración de inyección SQL</span><span class="num">21</span></a></li>
+        <li><a href="#p-43" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.3 Hardening en servidor web Apache2</span><span class="num">22</span></a></li>
+        <li><a href="#p-45" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.5 Políticas de ciberseguridad en la nube</span><span class="num">23</span></a></li>
+        <li><a href="#p-47" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.7 OverTheWire: Bandit (niveles 0 a 15)</span><span class="num">24</span></a></li>
+        <li><a href="#p-410" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>4.10 Análisis de tráfico de red con Wireshark</span><span class="num">25</span></a></li>
+        <li class="toc-group">Proyecto final</li>
+        <li><a href="#p-final" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Proyecto final — CRUD en la nube</span><span class="num">26</span></a></li>
+        <li class="toc-group">Cierre</li>
+        <li><a href="#p-reflexion" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Reflexión final</span><span class="num">27</span></a></li>
+        <li><a href="#p-conclusion" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Conclusión</span><span class="num">28</span></a></li>
+        <li><a href="#p-anexos" style="display:flex;justify-content:space-between;text-decoration:none;color:inherit;width:100%;"><span>Anexos</span><span class="num">29</span></a></li>
+      </ul>
+    </section>
+
+    <!-- INTRODUCCIÓN -->
+    <section id="p-intro" class="panel">
+      <p class="kicker">Introducción</p>
+      <h2>¿Qué se documenta y por qué?</h2>
+      <p>Este portafolio reúne, de forma ordenada, las actividades realizadas a lo largo del curso de <strong>Cómputo en la Nube</strong>: desde el análisis de sus características, modelos de servicio e implementación, pasando por la exploración de <strong>AWS</strong>, <strong>Azure</strong> y <strong>Google Cloud</strong>, el despliegue de servidores, las bases de datos administradas, GitHub, los microservicios, la virtualización y los contenedores, hasta la <strong>seguridad en la nube</strong> y el proyecto final de un CRUD hospedado en la nube. Se documenta cada evidencia con su descripción, fecha, resultados obtenidos y una breve reflexión personal, siguiendo el enfoque del curso: comprender primero los conceptos teóricos del cómputo en la nube y después aplicarlos en ejercicios prácticos de despliegue real, siguiendo la secuencia de las unidades del curso.</p>
+      
+    </section>
+
+    <!-- OBJETIVOS -->
+    <section id="p-objetivos" class="panel">
+      <p class="kicker">Objetivos</p>
+      <h2>Objetivo general y objetivos específicos</h2>
+      <p><strong>Objetivo general:</strong> comprender los fundamentos del cómputo en la nube —sus características, modelos de servicio e implementación— y aplicarlos en el despliegue de infraestructura real sobre proveedores comerciales.</p>
+      <p><strong>Objetivos específicos alcanzados:</strong></p>
+      <ol class="steps">
+        <li>Identificar las <strong>características esenciales</strong> del cómputo en la nube (autoservicio bajo demanda, acceso de red, agrupación de recursos, elasticidad, disponibilidad).</li>
+        <li>Distinguir los <strong>modelos de servicio</strong> IaaS, PaaS y SaaS a través de casos prácticos.</li>
+        <li>Comparar los <strong>modelos de implementación</strong> (pública, privada, comunitaria e híbrida) con ejemplos de empresas reales.</li>
+        <li>Evaluar <strong>ventajas, desventajas y riesgos</strong> de adoptar cómputo en la nube frente a infraestructura local.</li>
+        <li><strong>Desplegar</strong> un servidor funcional en dos proveedores distintos (AWS y Azure), instalando Apache2 y publicando una aplicación web.</li>
+        <li><strong>Explorar y comparar</strong> las plataformas AWS, Microsoft Azure y Google Cloud: servicios, costos, seguridad, ventajas y riesgos.</li>
+        <li><strong>Utilizar</strong> servicios en la nube para bases de datos (MySQL en Azure), control de versiones (GitHub) y microservicios (Azure Maps), y comprender la virtualización y los contenedores.</li>
+        <li><strong>Aplicar</strong> medidas de seguridad: reconocer las responsabilidades compartidas entre proveedor y usuario, corregir configuraciones inseguras, endurecer un servidor web, prevenir la inyección SQL y analizar tráfico de red.</li>
+        <li><strong>Integrar</strong> lo aprendido en un proyecto final: un CRUD con arquitectura MVC hospedado en la nube.</li>
+      </ol>
+      
+    </section>
+
+    <!-- ACTIVIDAD 1.1 -->
+    <section id="p-11" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.1</p>
+      <h2>Características, modelos de servicio e implementación</h2>
+      <label class="field-label">Descripción</label>
+      <p>Notas sobre las características esenciales del cómputo en la nube (<strong>autoservicio bajo demanda, acceso de red y agrupación de recursos</strong>), los modelos de servicio (<strong>IaaS, PaaS, SaaS</strong>) y los modelos de implementación (<strong>pública, privada, híbrida y multinube</strong>). Incluye la resolución del caso 7 —una empresa que busca desarrollar una aplicación web sin administrar servidores propios, resuelto con PaaS sobre nube privada— y un diagrama de red del escenario, con cortafuegos, router, proveedores de internet (Izzi, Telmex, Totalplay), switch, LAN y base de datos.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">28/08/2026</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Aprendí a diferenciar las características esenciales del cómputo en la nube y a identificar qué modelo de servicio (IaaS, PaaS, SaaS) conviene según el escenario, aplicándolo en la resolución del caso 7 y su diagrama de red.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Esta actividad me hizo ver que elegir un modelo de nube depende del nivel de control y administración que la empresa está dispuesta a asumir, una base clave para las prácticas de despliegue posteriores.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.1</p>
+    </section>
+
+    <!-- ACTIVIDAD 1.2 -->
+    <section id="p-12" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.2</p>
+      <h2>Síntesis de características del cómputo en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Redacción que integra las características que definen al cómputo en la nube como un modelo cooperativo: <strong>escalabilidad y elasticidad</strong>, <strong>accesibilidad remota</strong>, <strong>aislamiento de recursos</strong>, <strong>alta disponibilidad y tolerancia a fallos</strong>, <strong>autoservicio bajo demanda</strong>, <strong>automatización</strong>, <strong>cumplimiento normativo</strong> (ISO/IEC, GDPR) y <strong>movilidad y flexibilidad</strong> para cambiar de proveedor o entorno sin incurrir en grandes costos.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">31/08/2026</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Logré integrar en un solo texto las características que hacen del cómputo en la nube un modelo cooperativo, como la escalabilidad, la alta disponibilidad y el cumplimiento normativo.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Redactar esta síntesis me permitió ver estas características no como conceptos aislados, sino como piezas que trabajan juntas para sostener servicios confiables.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.2.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.2</p>
+    </section>
+
+    <!-- ACTIVIDAD 1.3 -->
+    <section id="p-13" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.3</p>
+      <h2>Ventajas, desventajas y riesgos del cómputo en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Respuesta a tres preguntas centrales: <strong>1)</strong> cuándo conviene usar nube pública, privada o híbrida según el costo, la escalabilidad y la sensibilidad de los datos; <strong>2)</strong> qué estrategias evitan la dependencia total de un proveedor (arquitectura multi-nube, evitar servicios propietarios exclusivos, mantener respaldos portables); <strong>3)</strong> cómo estimar si la nube resulta más barata que una infraestructura local a cinco años, apoyándose en herramientas como el AWS TCO Calculator y el Azure TCO Calculator. Entregable: cuartilla manuscrita fotografiada en PDF.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">1/09/2026</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Comprendí qué criterios (costo, escalabilidad, sensibilidad de los datos) determinan si conviene una nube pública, privada o híbrida, y qué estrategias reducen la dependencia de un solo proveedor.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Esta actividad me hizo valorar la importancia de planear a largo plazo, apoyándome en herramientas como el TCO Calculator, antes de decidir migrar a la nube.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.3.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.3</p>
+    </section>
+
+    <!-- ACTIVIDAD 1.4 -->
+    <section id="p-14" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.4</p>
+      <h2>Elige la nube adecuada</h2>
+      <label class="field-label">Descripción</label>
+      <p>Objetivo: distinguir IaaS, PaaS y SaaS. Resolución de cinco escenarios, identificando qué administra el proveedor y qué administra el cliente en cada modelo de servicio:</p>
+      <div class="case-grid">
+        <div>Caso A · tienda en línea sin programadores → SaaS</div>
+        <div>Caso B · app propia sin administrar servidores → PaaS</div>
+        <div>Caso C · banco que controla SO y seguridad → IaaS</div>
+        <div>Caso D · correo y documentos colaborativos → SaaS</div>
+        <div>Caso E · combinación de servidores, desarrollo y ofimática → IaaS + PaaS + SaaS</div>
+      </div>
+      <p class="table-note">Cada caso incluye la ventaja y desventaja de administración desde el lado del proveedor y desde el lado del cliente (por ejemplo, en <code>SaaS</code> el proveedor administra todo pero el cliente pierde flexibilidad; en <code>IaaS</code> el cliente tiene control total pero asume la carga de mantenimiento).</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Practiqué identificar, caso por caso, qué administra el proveedor y qué administra el cliente en IaaS, PaaS y SaaS, reforzando la diferencia entre los tres modelos de servicio.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Resolver los cinco escenarios me dejó claro que no existe un modelo “mejor” en absoluto, sino el más adecuado según las necesidades y capacidades técnicas de cada empresa.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.4.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.4</p>
+    </section>
+
+    <!-- ACTIVIDAD 1.5 -->
+    <section id="p-15" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.5</p>
+      <h2>Modelos de implementación en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Estudio de los cuatro modelos de implementación —<strong>pública, privada, comunitaria e híbrida</strong>— ilustrados con casos reales de empresas que los emplean:</p>
+      <div class="case-grid">
+        <div>Netflix</div>
+        <div>Sony Group</div>
+        <div>Bloomberg</div>
+        <div>GE Healthcare</div>
+        <div>Bank of America</div>
+        <div>BMW</div>
+        <div>Crediclub</div>
+        <div>Walmart</div>
+      </div>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Entendí, con casos reales como Netflix, Bloomberg y BMW, por qué distintas empresas eligen nube pública, privada, comunitaria o híbrida según su giro de negocio y sus necesidades de control.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Ver ejemplos reales me permitió relacionar la teoría de los modelos de implementación con decisiones estratégicas que las empresas toman en la práctica.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.5.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.5</p>
+    </section>
+
+    <!-- ACTIVIDAD 1.6 -->
+    <section id="p-16" class="panel">
+      <p class="kicker">Evidencia · Actividad 1.6</p>
+      <h2>Mapa mental — conceptos de cómputo en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Mapa mental que organiza los conceptos centrales de la materia alrededor del nodo "Cómputo en la Nube": <strong>arquitectura de la infraestructura</strong> (centros de datos, servidores, almacenamiento, redes, virtualización, internet), <strong>características</strong> (accesibilidad, escalabilidad, elasticidad, disponibilidad, pago por uso, autoservicio), <strong>ventajas</strong>, <strong>desventajas</strong>, <strong>modelos de implementación</strong> y <strong>modelos de servicio</strong> (IaaS, PaaS, SaaS). Elaborado con CMaps o Canva.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en foto/PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— completa con lo que aprendiste</span></label>
+      <div class="editable-static">Logré organizar visualmente los conceptos centrales del curso (arquitectura, características, ventajas, desventajas y modelos) en un solo mapa mental.</div>
+      <label class="field-label">Reflexión personal <span class="status">— completa con tu reflexión</span></label>
+      <div class="editable-static">Elaborar el mapa mental me ayudó a ver cómo se conectan todos los temas de la unidad, facilitando repasar el curso de forma integral.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/1.6.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 1.6</p>
+    </section>
+
+    <!-- Evidencia · Actividad 2.1 -->
+    <section id="p-21" class="panel">
+      <p class="kicker">Evidencia · Actividad 2.1</p>
+      <h2>Explorar la plataforma Amazon Web Services (AWS)</h2>
+      <label class="field-label">Descripción</label>
+      <p>Exploración conceptual de AWS, sin crear cuenta, para relacionar sus servicios con los modelos IaaS, PaaS y SaaS: <strong>consola de administración</strong>, <strong>regiones y zonas de disponibilidad</strong>, <strong>cómputo</strong> (EC2, Auto Scaling, Elastic Load Balancing), <strong>almacenamiento</strong> (S3, EBS, Glacier), <strong>redes</strong> (VPC, subredes, IP públicas y privadas, security groups), <strong>seguridad e identidad</strong> (IAM), <strong>bases de datos</strong> (RDS, DynamoDB), <strong>monitoreo y costos</strong> (CloudWatch, Billing) y el <strong>modelo de pago por uso</strong> con el nivel gratuito.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Identifiqué las categorías de servicios de AWS y qué tipo de información se guarda en S3, EBS y Glacier, además de ubicar ejemplos de AWS dentro de IaaS (EC2, EBS, VPC), PaaS (RDS, Elastic Beanstalk) y SaaS (WorkDocs, Chime).</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Explorar la plataforma antes de usarla me dio un mapa claro de qué ofrece AWS y me ayudó a entender mejor las prácticas de despliegue que vinieron después.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 2.1</p>
+    </section>
+
+    <!-- Evidencia · Práctica 2.1.1 -->
+    <section id="p-211" class="panel">
+      <p class="kicker">Evidencia · Práctica 2.1.1</p>
+      <h2>Servidor AWS EC2 con Apache2 y formulario de login</h2>
+      <label class="field-label">Descripción</label>
+      <p>Práctica de despliegue de infraestructura como servicio sobre AWS:</p>
+      <ol class="steps">
+        <li><strong>Crear</strong> una cuenta estudiantil en AWS y <strong>lanzar</strong> una instancia EC2 con Ubuntu Server (t3.micro, región Ohio).</li>
+        <li><strong>Conectarse</strong> por SSH desde PowerShell con una llave <code>.pem</code>.</li>
+        <li><strong>Instalar, habilitar e iniciar</strong> Apache2.</li>
+        <li><strong>Publicar</strong> el formulario de login (<code>index.html</code>, <code>style.css</code> y <code>script.js</code>) en <code>/var/www/html</code> y abrirlo desde el navegador con la IP pública.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">13/09/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Logré desplegar un servidor EC2 con Apache2 y publicar el formulario de login, accesible desde el navegador por la IP pública. El mayor obstáculo fue la conexión SSH: el problema estaba en el método de conexión (EC2 Instance Connect por navegador) y se resolvió usando la llave .pem directamente desde PowerShell.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Esta práctica me permitió pasar de la teoría a administrar un servidor real en la nube, y me enseñó la importancia de la persistencia al depurar errores y de configurar bien los grupos de seguridad.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.1.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Práctica 2.1.1</p>
+    </section>
+
+    <!-- Evidencia · Actividad 2.2 -->
+    <section id="p-22" class="panel">
+      <p class="kicker">Evidencia · Actividad 2.2</p>
+      <h2>Explorar Google Cloud Platform (GCP)</h2>
+      <label class="field-label">Descripción</label>
+      <p>Exploración del catálogo de servicios de Google Cloud, sin crear recursos reales: <strong>cómputo</strong> (Compute Engine, App Engine, Cloud Run), <strong>almacenamiento</strong> (Cloud Storage, Filestore), <strong>bases de datos</strong> (Cloud SQL, Firestore, BigQuery), <strong>redes</strong> (VPC, Cloud Load Balancing) y <strong>seguridad e identidad</strong> (IAM, Security Command Center). Incluye dos casos de uso reales (<strong>Interseguro</strong> y <strong>Wited</strong>), los perfiles profesionales asociados (Cloud Engineer, Data Engineer, DevOps Engineer y Machine Learning Engineer) y la respuesta a doce preguntas sobre la plataforma, su relación con Kubernetes y su fortaleza en Big Data e IA.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Identifiqué un servicio de cada categoría de GCP, analicé cómo Interseguro y Wited usaron la plataforma para escalar y modernizar sus sistemas, y reconocí los perfiles profesionales que trabajan con ella.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Comparar GCP con AWS y Azure me ayudó a ver que, aunque ofrecen categorías de servicios equivalentes, cada proveedor tiene un enfoque distinto; en el caso de Google, sobre todo datos, IA y contenedores.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.2.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 2.2</p>
+    </section>
+
+    <!-- Evidencia · Actividad 2.3 -->
+    <section id="p-23" class="panel">
+      <p class="kicker">Evidencia · Actividad 2.3</p>
+      <h2>Explorar la plataforma Microsoft Azure</h2>
+      <label class="field-label">Descripción</label>
+      <p>Investigación de Azure en ocho partes: <strong>introducción</strong> (definición, lanzamiento, modelos IaaS/PaaS/SaaS, regiones y zonas de disponibilidad), <strong>tipos de cuenta</strong> y beneficios de la cuenta de estudiante, <strong>exploración del portal</strong> (dashboard, grupos de recursos, máquinas virtuales, cuentas de almacenamiento, redes, App Services, SQL Databases y Defender for Cloud), <strong>creación de recursos</strong>, <strong>costos</strong> (pay as you go, reservas y calculadora de precios), <strong>seguridad</strong>, <strong>ventajas</strong> y <strong>riesgos</strong>. Incluye capturas del dashboard, de la creación de un recurso y del calculador de precios.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Comprendí cómo organiza Azure su infraestructura (geografías, regiones y zonas), cómo funciona su modelo de costos y qué mecanismos de seguridad ofrece, además de reconocer riesgos como la dependencia del proveedor y los costos mal administrados.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Esta exploración me preparó para usar el portal de Azure en las prácticas siguientes y me mostró que la facturación por consumo exige vigilar los recursos que se dejan encendidos.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.3.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 2.3</p>
+    </section>
+
+    <!-- Evidencia · Práctica 2.3.1 -->
+    <section id="p-231" class="panel">
+      <p class="kicker">Evidencia · Práctica 2.3.1</p>
+      <h2>Servidor Azure con Apache2 y formulario de login</h2>
+      <label class="field-label">Descripción</label>
+      <p>Práctica equivalente a la de AWS, ahora sobre Microsoft Azure:</p>
+      <ol class="steps">
+        <li><strong>Crear</strong> la cuenta estudiantil de Azure y la máquina virtual Ubuntu 24.04 (<code>vm-apache-login</code>, región West US 2) con IP pública.</li>
+        <li><strong>Conectarse</strong> por SSH desde PowerShell con la llave privada <code>.pem</code>.</li>
+        <li><strong>Instalar, habilitar e iniciar</strong> Apache2 (estado <em>active/running</em>).</li>
+        <li><strong>Publicar</strong> el formulario de login en <code>/var/www/html</code> y <strong>validar</strong> el inicio de sesión desde el navegador.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">18/09/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Desplegué el servidor en Azure y publiqué el formulario de login con éxito. La dificultad estuvo en crear la máquina virtual: la suscripción de estudiante tiene cuotas y regiones limitadas, y varios tamaños marcaron el error NotAvailableForSubscription hasta encontrar una combinación disponible en West US 2.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Esta práctica me dejó claro que cada proveedor tiene sus propias restricciones de cuota y disponibilidad regional, y que saber diagnosticar esos errores es tan importante como configurar el servidor.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.3.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Práctica 2.3.1</p>
+    </section>
+
+    <!-- Evidencia · Actividad 2.4.1 -->
+    <section id="p-241" class="panel">
+      <p class="kicker">Evidencia · Actividad 2.4.1</p>
+      <h2>Explorando GitHub y página web estática del portal ITS</h2>
+      <label class="field-label">Descripción</label>
+      <p>Actividad en dos partes sobre control de versiones y trabajo colaborativo en la nube:</p>
+      <ol class="steps">
+        <li><strong>Explorando GitHub:</strong> cuestionario de diez preguntas sobre repositorios públicos y privados, commits, clonación, pull requests, issues, GitHub Pages, Insights, GitHub Actions y proyectos de la comunidad.</li>
+        <li><strong>Proyecto del portal ITS:</strong> página “Misión del programa” de Ingeniería en Materiales, creada a partir de la plantilla común, subida a la rama <code>e09-materiales-mision</code> del repositorio <code>portal-its-practica-github</code> y enviada para revisión con el <strong>pull request #5</strong> hacia <code>main</code> (2 commits, sin conflictos).</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Respondí el cuestionario sobre las herramientas de GitHub y apliqué el flujo completo de colaboración: crear una rama, subir la página y la imagen, y abrir un pull request sin conflictos con la rama principal.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Trabajar en una rama propia dentro de un repositorio compartido me hizo entender por qué ningún cambio debe ir directo a la rama principal y cómo el pull request permite revisar el trabajo antes de integrarlo.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.4.1-explorando-github.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 2.4.1 — Explorando GitHub</p>
+      <embed src="pdfs/2.4.1-proyecto-github.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 2.4.1 — Proyecto GitHub</p>
+    </section>
+
+    <!-- Evidencia · Práctica 2.5.1.1 -->
+    <section id="p-2511" class="panel">
+      <p class="kicker">Evidencia · Práctica 2.5.1.1</p>
+      <h2>Gestor de base de datos MySQL en Azure</h2>
+      <label class="field-label">Descripción</label>
+      <p>Práctica guiada de base de datos administrada (DBaaS) en Microsoft Azure con el servidor <code>mysql-oscar-cn</code> (MySQL 8.4, Burstable B1ms, 1 vCore, 2 GB de RAM y 20 GB de almacenamiento):</p>
+      <ol class="steps">
+        <li><strong>Crear</strong> el servidor MySQL Flexible Server y registrar su configuración y costo.</li>
+        <li><strong>Verificar</strong> el estado <em>Ready</em> con su punto de conexión.</li>
+        <li><strong>Crear</strong> la base <code>escuela</code> y la tabla <code>alumnos</code> desde Cloud Shell e insertar tres registros.</li>
+        <li><strong>Consultar</strong> los registros desde DBeaver.</li>
+        <li><strong>Detener</strong> el servidor (estado <em>Stopped</em>) para no generar costos.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Creé una base de datos MySQL administrada en Azure, la poblé desde Cloud Shell y la consulté desde DBeaver, comprobando la diferencia entre administrar el motor yo mismo y usarlo como servicio.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Detener el servidor al terminar me recordó que en la nube se paga por uso y que cuidar los recursos activos es parte de administrar bien un entorno.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/2.5.1.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Práctica 2.5.1.1</p>
+    </section>
+
+    <!-- Evidencia · Actividad 3.2 -->
+    <section id="p-32" class="panel">
+      <p class="kicker">Evidencia · Actividad 3.2</p>
+      <h2>Utilización de microservicios de MS Azure</h2>
+      <label class="field-label">Descripción</label>
+      <p>Aplicación web que encadena dos microservicios de <strong>Azure Maps</strong> para consultar el clima de Monterrey:</p>
+      <ol class="steps">
+        <li><strong>Crear</strong> el recurso <code>maps-clima-oscar</code> (grupo <code>rg-clima</code>, región East US, plan Gen2) y obtener la clave de autenticación.</li>
+        <li><strong>Configurar CORS</strong> con los orígenes <code>http://localhost:5500</code> y <code>http://127.0.0.1:5500</code>.</li>
+        <li><strong>Programar</strong> un <code>index.html</code> que llama primero al servicio de geocodificación y después al de condiciones meteorológicas.</li>
+        <li><strong>Ejecutar</strong> la página con Live Server en Visual Studio Code.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">07/10/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">La aplicación mostró para “Monterrey, México” las coordenadas, la temperatura (21.9 °C) y el estado del tiempo (parcialmente soleado), con lo que se comprobó el funcionamiento de ambos microservicios.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Me quedó claro que en la nube muchas funciones se consumen como servicios mediante una API, y que configurar CORS y proteger la clave de autenticación es parte esencial del trabajo.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/3.2.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 3.2</p>
+    </section>
+
+    <!-- Evidencia · Actividad 3.3 -->
+    <section id="p-33" class="panel">
+      <p class="kicker">Evidencia · Actividad 3.3</p>
+      <h2>Conceptos de virtualización y dockerización</h2>
+      <label class="field-label">Descripción</label>
+      <p>Curso interactivo <strong>“Conceptos de contenedores y virtualización”</strong> de DataCamp, enfocado en las diferencias entre contenedores y máquinas virtuales, los fundamentos de Docker y Kubernetes, la lectura de Dockerfiles y la ejecución de una primera aplicación en contenedor. El anexo muestra el avance del curso con el primer capítulo completado y el aviso de contenido gratuito agotado en el segundo.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">15/10/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Completé el capítulo de fundamentos de la containerización y la virtualización, donde se comparan las máquinas virtuales con los contenedores como alternativa más ligera.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Entender la diferencia entre virtualizar un sistema completo y aislar solo una aplicación me ayudó a ver por qué los contenedores se usan tanto para desplegar aplicaciones en la nube.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/3.3.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 3.3</p>
+    </section>
+
+    <!-- Evidencia · Actividad 4.1 -->
+    <section id="p-41sudo" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.1</p>
+      <h2>Explotación de una vulnerabilidad de escalada de privilegios en Linux con sudo</h2>
+      <label class="field-label">Descripción</label>
+      <p>Práctica en una máquina virtual Ubuntu (Oracle VirtualBox) para identificar, explotar y mitigar una configuración insegura de <code>sudo</code>:</p>
+      <ol class="steps">
+        <li><strong>Preparar</strong> el entorno: comprobar los privilegios de sudo y crear el usuario <code>usuario_test</code>.</li>
+        <li><strong>Introducir</strong> la configuración insegura en <code>/etc/sudoers</code> (con <code>visudo</code>), que permite ejecutar nano como root sin contraseña.</li>
+        <li><strong>Explotar</strong> la vulnerabilidad: abrir <code>/etc/passwd</code> con nano como root y quitar la referencia a la contraseña de root, lo que permitió entrar como superusuario sin contraseña.</li>
+        <li><strong>Mitigar</strong>: eliminar la línea insegura de sudoers, restablecer la contraseña de root y comprobar que el sistema vuelve a pedir contraseña.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">07/10/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Comprobé que una sola línea mal configurada en sudoers basta para obtener acceso total como root, y verifiqué que al retirar el permiso NOPASSWD y restaurar la contraseña de root la vulnerabilidad quedó cerrada.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Esta práctica me mostró la importancia del principio de mínimo privilegio: nunca se debe permitir ejecutar editores o shells como root sin contraseña.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.1-sudo.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 4.1 — Escalada de privilegios con sudo</p>
+    </section>
+
+    <!-- Evidencia · Práctica 4.1 -->
+    <section id="p-41" class="panel">
+      <p class="kicker">Evidencia · Práctica 4.1</p>
+      <h2>¿Quién protege mis archivos en la nube?</h2>
+      <label class="field-label">Descripción</label>
+      <p>Práctica en equipo sobre seguridad y responsabilidades en la nube, realizada con Google Drive (SaaS) y datos ficticios: <strong>actores del modelo NIST SP 500-292</strong>, <strong>permisos de lector y editor</strong> sobre un documento compartido, <strong>respaldo y recuperación</strong> (copia en Word, papelera y restauración), <strong>responsabilidades del consumidor y del proveedor</strong> con la resolución de un caso, y <strong>revisión entre equipos</strong> con lista de verificación. Entregable: reporte con capturas y conclusión.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega en PDF vía Educatec</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Comprobé que el permiso de lector protege la integridad, que restringir el acceso protege la confidencialidad y que un respaldo independiente favorece la disponibilidad, y distinguí qué parte de la protección corresponde al proveedor y cuál al usuario.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Me di cuenta de que la seguridad en la nube es una responsabilidad compartida: incluso en un servicio SaaS, decidir quién accede y con qué permiso sigue dependiendo del usuario.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.1.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Práctica 4.1</p>
+    </section>
+
+    <!-- Evidencia · Actividad 4.2 -->
+    <section id="p-42" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.2</p>
+      <h2>Demostración de inyección SQL y su mitigación</h2>
+      <label class="field-label">Descripción</label>
+      <p>Demostración de una vulnerabilidad de aplicaciones web sobre una máquina virtual con Ubuntu Server 24.04 y la pila LAMP (Apache, MySQL y PHP):</p>
+      <ol class="steps">
+        <li><strong>Preparar</strong> la base de datos <code>vulnerable_db</code>, la tabla <code>usuarios</code> y un usuario de base de datos dedicado.</li>
+        <li><strong>Programar</strong> un <code>login.php</code> vulnerable que arma la consulta SQL concatenando lo que escribe el usuario.</li>
+        <li><strong>Atacar</strong>: provocar un error con una comilla simple y eludir la autenticación con la entrada <code>admin' -- -</code> y la contraseña vacía.</li>
+        <li><strong>Mitigar</strong> con consultas preparadas (<code>bind_param</code>), repetir el ataque y comprobar que el acceso legítimo sigue funcionando.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">06/11/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">La versión vulnerable permitió iniciar sesión sin conocer la contraseña, mientras que la versión con consultas preparadas bloqueó el mismo ataque (“Credenciales inválidas”) y siguió funcionando para el usuario legítimo.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Entendí que la inyección SQL se evita desde el código separando las instrucciones de los datos, y que conviene complementarlo con usuarios de base de datos de mínimo privilegio, contraseñas con hash y sin mostrar errores técnicos al usuario.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.2.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 4.2</p>
+    </section>
+
+    <!-- Evidencia · Actividad 4.3 -->
+    <section id="p-43" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.3</p>
+      <h2>Práctica de seguridad (hardening) en servidor web Apache2</h2>
+      <label class="field-label">Descripción</label>
+      <p>Endurecimiento de un servidor Apache 2.4.58 en una máquina virtual Ubuntu Server 24.04:</p>
+      <ol class="steps">
+        <li><strong>Instalar</strong> Apache y comprobar la página por defecto.</li>
+        <li><strong>Ocultar información sensible</strong> con <code>ServerTokens Prod</code>, <code>ServerSignature Off</code> y <code>TraceEnable Off</code>.</li>
+        <li><strong>Deshabilitar</strong> los módulos innecesarios (<code>autoindex</code> y <code>status</code>).</li>
+        <li><strong>Configurar HTTPS</strong> con un certificado autofirmado.</li>
+        <li><strong>Activar el firewall UFW</strong> con entrada denegada por defecto y solo los puertos 22, 80 y 443.</li>
+        <li><strong>Revisar</strong> <code>access.log</code> y <code>error.log</code> y completar el checklist de verificación.</li>
+      </ol>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">06/11/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">El servidor dejó de revelar su versión y sistema operativo, redujo sus módulos activos, atiende por HTTPS y quedó protegido por un firewall que solo deja abiertos los puertos necesarios; el checklist se cumplió en todos sus puntos.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Aprendí que el hardening es un conjunto de ajustes sencillos que, sumados, reducen la superficie de ataque; también que un certificado autofirmado sirve para prácticas pero en producción se necesita uno de una autoridad certificadora.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.3.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 4.3</p>
+    </section>
+
+    <!-- Evidencia · Actividad 4.5 -->
+    <section id="p-45" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.5</p>
+      <h2>Políticas de ciberseguridad en cómputo en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Clasificación, elaborada a mano, de las 29 políticas de ciberseguridad según el elemento al que se dirigen: <strong>humano</strong>, <strong>dispositivo</strong> o <strong>software</strong>.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">10/11/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Organicé las políticas en tres categorías y reconocí cuáles dependen de las personas (como el uso aceptable de los activos o la gestión de incidentes), cuáles del equipo (como el control de acceso físico) y cuáles del software (como el control de acceso lógico o el respaldo de información).</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">La clasificación me mostró que la seguridad no depende solo de la tecnología: una buena parte de las políticas se centra en el comportamiento de las personas.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.5.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 4.5</p>
+    </section>
+
+    <!-- Evidencia · Actividad 4.7 -->
+    <section id="p-47" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.7</p>
+      <h2>Encontrar la contraseña: OverTheWire Bandit, niveles 0 a 15</h2>
+      <label class="field-label">Descripción</label>
+      <p>Wargame de OverTheWire resuelto por SSH (puerto 2220) desde PowerShell: en cada nivel hay que encontrar la contraseña del siguiente usando comandos de Linux, como <code>cat</code> con rutas relativas, <code>ls -la</code>, <code>file</code>, <code>find</code>, <code>grep</code>, <code>sort</code> y <code>uniq</code>, <code>strings</code>, <code>base64</code>, <code>tr</code> (ROT13), <code>xxd</code>, <code>gzip</code>, <code>bzip2</code> y <code>tar</code>, la autenticación con llave privada SSH y <code>nc</code> hacia un puerto local.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">10/11/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Completé los niveles 0 a 15 de Bandit, practicando navegación y lectura de archivos, búsquedas en el sistema, filtrado de texto, codificaciones simples, descompresión, autenticación SSH con llave privada y comunicación por red.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Aprendí que muchos problemas se resuelven combinando comandos sencillos con tuberías y que conviene identificar primero qué tipo de dato se tiene antes de decidir cómo leerlo.</div>
+      <label class="field-label">Anexo</label>
+      <div class="editable-static">El reporte con las capturas de cada nivel se entregó en PDF por Educatec. No se incrusta aquí porque contiene las contraseñas del juego.</div>
+    </section>
+
+    <!-- Evidencia · Actividad 4.10 -->
+    <section id="p-410" class="panel">
+      <p class="kicker">Evidencia · Actividad 4.10</p>
+      <h2>Análisis de tráfico de red con Wireshark para la prevención de ataques</h2>
+      <label class="field-label">Descripción</label>
+      <p>Captura y análisis de tráfico con <strong>Wireshark 4.6.9</strong> y Npcap en Windows, visitando <code>neverssl.com</code> (HTTP) y <code>www.google.com</code> y <code>www.wikipedia.org</code> (HTTPS). Se aplicaron los filtros <code>http</code>, <code>dns</code> y <code>tcp</code> y la opción <em>Follow TCP Stream</em>, y se explicó qué información es visible, qué riesgos existen y cómo prevenirlos.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">11/11/2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Con la captura de 3,831 paquetes comprobé que en HTTP se leen la URL, los encabezados y el contenido, mientras que en HTTPS el contenido viaja cifrado; aun así, las consultas DNS revelan los sitios que visita el equipo.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Ver el tráfico propio en texto claro me hizo entender por qué conviene usar HTTPS, VPN y DNS cifrado en redes no confiables: si se puede ver, se puede atacar.</div>
+      <label class="field-label">Anexo</label>
+      <embed src="pdfs/4.10.pdf" type="application/pdf" class="pdf-frame">
+      <p class="pdf-caption">Evidencia: Actividad 4.10</p>
+    </section>
+
+    <!-- Evidencia · Proyecto final -->
+    <section id="p-final" class="panel">
+      <p class="kicker">Evidencia · Proyecto final</p>
+      <h2>CRUD con arquitectura MVC hospedado en la nube</h2>
+      <label class="field-label">Descripción</label>
+      <p>Proyecto integrador: <strong>hospedar un CRUD en la nube</strong> con patrón <strong>MVC</strong>. La arquitectura se compone de tres máquinas virtuales:</p>
+      <ol class="steps">
+        <li><strong>MVR — Servidor de replicación:</strong> Ubuntu Server minimal con IP, recibe las peticiones que llegan desde internet.</li>
+        <li><strong>MVA — Servidor de aplicaciones:</strong> aloja los recursos web (el CRUD).</li>
+        <li><strong>MVBD — Servidor de base de datos:</strong> MySQL.</li>
+      </ol>
+      <p>Primero se desarrolla y prueba el funcionamiento en infraestructura local (VirtualBox, VMware o Proxmox), verificando la comunicación entre los tres servidores con ping, y después se traslada a la nube.</p>
+      <label class="field-label">Fecha</label>
+      <p style="margin-bottom:0;">Entrega: 5 de diciembre de 2026</p>
+      <label class="field-label">Resultados <span class="status">— ajusta con lo que aprendiste</span></label>
+      <div class="editable-static">Resultado final: se completa al terminar el proyecto.</div>
+      <label class="field-label">Reflexión personal <span class="status">— ajusta con tu reflexión</span></label>
+      <div class="editable-static">Reflexión: se completa al terminar el proyecto.</div>
+      <label class="field-label">Anexo <span class="status">— agrega tus capturas cuando las tengas</span></label>
+      <div class="editable-static">Capturas de la arquitectura local, pruebas de ping y el CRUD funcionando en la nube</div>
+    </section>
+
+    <!-- REFLEXIÓN FINAL -->
+    <section id="p-reflexion" class="panel">
+      <p class="kicker">Cierre</p>
+      <h2>Reflexión final</h2>
+      <p>Un resumen de lo aprendido en el curso, tus fortalezas, tus áreas de oportunidad y cómo aplicarás lo aprendido en el futuro.</p>
+      <div class="editable-static">Este curso me permitió pasar de entender el cómputo en la nube en teoría a desplegar infraestructura real en AWS y Azure, usar una base de datos administrada, consumir microservicios y reflexionar sobre quién protege la información en la nube, además de explotar y corregir vulnerabilidades comunes (sudo, inyección SQL) y endurecer un servidor web. Mi mayor fortaleza fue la persistencia para depurar errores de conexión y de cuotas en los servidores; mi área de oportunidad es profundizar en la optimización de costos y en la automatización del despliegue. Aplicaré lo aprendido en proyectos futuros donde necesite escalar aplicaciones sin depender de infraestructura propia.</div>
+      
+    </section>
+
+    <!-- CONCLUSIÓN -->
+    <section id="p-conclusion" class="panel">
+      <p class="kicker">Cierre</p>
+      <h2>Conclusión</h2>
+      <p>Una declaración sobre la importancia de este portafolio en tu proceso de aprendizaje.</p>
+      <div class="editable-static">Este portafolio documenta mi proceso de aprendizaje en Cómputo en la Nube, desde los conceptos fundamentales hasta el despliegue real, la seguridad y el proyecto final. Reunir estas evidencias me permitió ver mi propio avance y contar con un respaldo claro de las competencias que desarrollé durante el curso.</div>
+      
+    </section>
+
+    <!-- ANEXOS -->
+    <section id="p-anexos" class="panel">
+      <p class="kicker">Opcional</p>
+      <h2>Anexos</h2>
+      <p>Material extra que apoye tus evidencias: certificados, fotografías adicionales, referencias o bibliografía. También es el lugar para depositar la <strong>URL del video</strong> (máximo 3 minutos) que se sube a la plataforma de hosting y se reporta en Educatec.</p>
+      <label class="field-label">URL del video</label>
+      <div class="editable-static">Pega aquí la URL de tu video...</div>
+      <label class="field-label">Otros anexos</label>
+      <div class="editable-static">Certificados, referencias, bibliografía...</div>
+      
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">Instituto Tecnológico de Saltillo · Tecnológico Nacional de México</footer>
+
+</body>
+</html>
